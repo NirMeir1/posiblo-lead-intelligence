@@ -1,0 +1,50 @@
+# Local lead data and generated files
+/input/
+/output/
+/cache/
+/database/
+/logs/
+/playwright-report/
+/test-results/
+*.xlsx
+*.xlsm
+/*.csv
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.log
+*.log.*
+~$*
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+/.codex/
+
+# Python environments, caches and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Machine and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+.idea/
+.vscode/

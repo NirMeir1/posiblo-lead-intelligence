@@ -1,0 +1,475 @@
+{
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "finding": {
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "CONFIRMED",
+            "INFERRED",
+            "UNVERIFIED"
+          ],
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding",
+        "evidence",
+        "source_ids"
+      ],
+      "type": "object"
+    },
+    "Criteria": {
+      "additionalProperties": false,
+      "properties": {
+        "opportunity": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "value": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "alignment": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "suitability": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "feasibility": {
+          "$ref": "#/$defs/Criterion"
+        }
+      },
+      "required": [
+        "opportunity",
+        "value",
+        "evidence",
+        "alignment",
+        "suitability",
+        "feasibility"
+      ],
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "type": "integer"
+        },
+        "justification": {
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "justification",
+        "source_ids"
+      ],
+      "type": "object"
+    },
+    "DecisionMaker": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "quote",
+        "source_id"
+      ],
+      "type": "object"
+    },
+    "Opportunity": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "pain_point": {
+          "type": "string"
+        },
+        "supporting_evidence": {
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "root_cause": {
+          "type": "string"
+        },
+        "existing_technology": {
+          "items": {
+            "$ref": "#/$defs/Technology"
+          },
+          "type": "array"
+        },
+        "existing_capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "identified_gap": {
+          "type": "string"
+        },
+        "gap_classification": {
+          "enum": [
+            "CONFIRMED_GAP",
+            "INFERRED_GAP",
+            "UNVERIFIED_GAP",
+            "EXISTING_CAPABILITY",
+            "NO_MEANINGFUL_OPPORTUNITY"
+          ],
+          "type": "string"
+        },
+        "gap_evidence": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "type": "array"
+        },
+        "existing_capability_check": {
+          "type": "string"
+        },
+        "proposed_solution": {
+          "type": "string"
+        },
+        "current_workflow": {
+          "type": "string"
+        },
+        "proposed_workflow": {
+          "type": "string"
+        },
+        "implementation": {
+          "type": "string"
+        },
+        "integrations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "prerequisites": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "exception_handling": {
+          "type": "string"
+        },
+        "complexity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "UNKNOWN"
+          ],
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "FEASIBLE",
+            "CONDITIONAL",
+            "UNFEASIBLE",
+            "UNKNOWN"
+          ],
+          "type": "string"
+        },
+        "commercial_value": {
+          "type": "string"
+        },
+        "ai_necessary": {
+          "type": "boolean"
+        },
+        "ai_rationale": {
+          "type": "string"
+        },
+        "evidence_classification": {
+          "enum": [
+            "CONFIRMED",
+            "INFERRED",
+            "UNVERIFIED"
+          ],
+          "type": "string"
+        },
+        "contradictory_evidence": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "type": "array"
+        },
+        "unresolved_material_contradiction": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ],
+          "type": "string"
+        },
+        "validation_questions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "recommended_action": {
+          "enum": [
+            "CONTACT_NOW",
+            "VALIDATE_FIRST",
+            "KEEP_FOR_LATER",
+            "DO_NOT_PURSUE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "pain_point",
+        "supporting_evidence",
+        "source_ids",
+        "root_cause",
+        "existing_technology",
+        "existing_capabilities",
+        "identified_gap",
+        "gap_classification",
+        "gap_evidence",
+        "existing_capability_check",
+        "proposed_solution",
+        "current_workflow",
+        "proposed_workflow",
+        "implementation",
+        "integrations",
+        "prerequisites",
+        "exception_handling",
+        "complexity",
+        "feasibility",
+        "commercial_value",
+        "ai_necessary",
+        "ai_rationale",
+        "evidence_classification",
+        "contradictory_evidence",
+        "unresolved_material_contradiction",
+        "confidence",
+        "validation_questions",
+        "limitations",
+        "recommended_action"
+      ],
+      "type": "object"
+    },
+    "Sales": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "he",
+            "en"
+          ],
+          "type": "string"
+        },
+        "opening": {
+          "type": "string"
+        },
+        "email_draft": {
+          "type": "string"
+        },
+        "whatsapp_draft": {
+          "type": "string"
+        },
+        "qualification_questions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "validation_question": {
+          "type": "string"
+        },
+        "validation_message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "opening",
+        "email_draft",
+        "whatsapp_draft",
+        "qualification_questions",
+        "validation_question",
+        "validation_message"
+      ],
+      "type": "object"
+    },
+    "Technology": {
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "deployed_capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "advertised_capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unknown_capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "system",
+        "deployed_capabilities",
+        "advertised_capabilities",
+        "unknown_capabilities",
+        "source_ids"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "business_summary": {
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "type": "array"
+    },
+    "existing_technology": {
+      "items": {
+        "$ref": "#/$defs/Technology"
+      },
+      "type": "array"
+    },
+    "opportunities": {
+      "items": {
+        "$ref": "#/$defs/Opportunity"
+      },
+      "type": "array"
+    },
+    "primary_opportunity_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "no_opportunity_reason": {
+      "type": "string"
+    },
+    "criteria": {
+      "$ref": "#/$defs/Criteria"
+    },
+    "confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "type": "string"
+    },
+    "recommended_action": {
+      "enum": [
+        "CONTACT_NOW",
+        "VALIDATE_FIRST",
+        "KEEP_FOR_LATER",
+        "DO_NOT_PURSUE"
+      ],
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "decision_maker": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DecisionMaker"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sales": {
+      "$ref": "#/$defs/Sales"
+    }
+  },
+  "required": [
+    "business_summary",
+    "findings",
+    "existing_technology",
+    "opportunities",
+    "primary_opportunity_index",
+    "no_opportunity_reason",
+    "criteria",
+    "confidence",
+    "recommended_action",
+    "limitations",
+    "decision_maker",
+    "sales"
+  ],
+  "type": "object"
+}

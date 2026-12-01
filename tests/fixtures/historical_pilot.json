@@ -1,0 +1,67 @@
+[
+  {
+    "business": "Katz Deliveries",
+    "domain": "new.katzd.co.il",
+    "slug": "katz",
+    "public_workflow": "Customers can track shipments and use our recipient portal. Automated SMS notices are available. WhatsApp is available for customer support.",
+    "external": "A customer reported trouble reaching support about a delayed shipment. This is a report of an experience.",
+    "external_type": "review",
+    "system": "Shipment portal and WhatsApp",
+    "deployed": [
+      "tracking",
+      "recipient portal",
+      "WhatsApp support",
+      "SMS updates"
+    ],
+    "advertised": [],
+    "unknown": [
+      "automated issue resolution"
+    ],
+    "gap": "UNVERIFIED_GAP",
+    "targeted": "Can WhatsApp resolve delivery exceptions automatically before escalating to a support representative?",
+    "ai": true
+  },
+  {
+    "business": "Arad Transportation Group",
+    "domain": "www.hovalotdavid.co.il",
+    "slug": "arad",
+    "public_workflow": "Complete the booking form, request the price from a representative, pay online and wait for confirmation. We use TicTruck to manage shipments.",
+    "external": "TicTruck advertises workflow management, pricing and invoices. API access and enabled customer workflows differ by deployment.",
+    "external_type": "provider",
+    "system": "TicTruck",
+    "deployed": [
+      "shipment management"
+    ],
+    "advertised": [
+      "pricing",
+      "invoices"
+    ],
+    "unknown": [
+      "customer-facing pricing and API access"
+    ],
+    "gap": "INFERRED_GAP",
+    "targeted": "Which standard orders need manual approval, and can your TicTruck deployment price and create them through an API?",
+    "ai": false
+  },
+  {
+    "business": "Volta Solar",
+    "domain": "volta.solar",
+    "slug": "volta",
+    "public_workflow": "Our project managers communicate with customers. We provide WhatsApp support and a solar monitoring app. Our customer service team uses a CRM.",
+    "external": "Public listing describes CRM work and service coordination. Installation status notification automation is not documented.",
+    "external_type": "job",
+    "system": "CRM",
+    "deployed": [
+      "customer service CRM",
+      "WhatsApp support",
+      "solar monitoring"
+    ],
+    "advertised": [],
+    "unknown": [
+      "CRM-triggered outbound installation status updates"
+    ],
+    "gap": "UNVERIFIED_GAP",
+    "targeted": "Which installation milestones already trigger automatic customer updates from the CRM?",
+    "ai": false
+  }
+]

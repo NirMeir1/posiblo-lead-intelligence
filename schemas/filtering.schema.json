@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "business_name": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "RELEVANT",
+        "UNCERTAIN",
+        "IRRELEVANT"
+      ],
+      "type": "string"
+    },
+    "justification": {
+      "type": "string"
+    },
+    "source_ids": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "business_name",
+    "industry",
+    "country",
+    "classification",
+    "justification",
+    "source_ids",
+    "limitations"
+  ],
+  "type": "object"
+}

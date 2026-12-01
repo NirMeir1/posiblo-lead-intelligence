@@ -1,0 +1,14 @@
+weights:
+  opportunity: 25
+  value: 20
+  evidence: 20
+  alignment: 15
+  suitability: 10
+  feasibility: 10
+thresholds:
+  HIGH_PRIORITY: 85
+  GOOD_POTENTIAL: 70
+  LOW_PRIORITY: 50
+  NOT_RECOMMENDED: 0
+insufficient_evidence_cap: 69
+immediate_minimum: 70

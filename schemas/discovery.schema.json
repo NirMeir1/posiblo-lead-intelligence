@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "DiscoveryLink": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "official",
+            "provider",
+            "review",
+            "job",
+            "profile",
+            "directory",
+            "competitor",
+            "social"
+          ],
+          "type": "string"
+        },
+        "relevance": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "source_type",
+        "relevance"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "links": {
+      "items": {
+        "$ref": "#/$defs/DiscoveryLink"
+      },
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "links",
+    "limitations"
+  ],
+  "type": "object"
+}

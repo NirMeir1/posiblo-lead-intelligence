@@ -1,0 +1,22 @@
+website_column: Website
+name_column: Business Name
+sheet: null
+stage1_days: 30
+stage2_days: 30
+source_days: 14
+contact_days: 14
+http_timeout: 12
+retries: 1
+domain_delay: 1.0
+max_bytes: 1500000
+page_chars: 5500
+deep_pages: 7
+external_pages: 4
+javascript: true
+web_search: true
+codex_timeout: 180
+repairs: 1
+concurrency: 1
+batch_size: 10
+outreach_language: he
+shared_hosts: [wixsite.com, wordpress.com, blogspot.com, sites.google.com, facebook.com, instagram.com, linkedin.com, b144.co.il, easy.co.il, carrd.co, github.io, notion.site, linktr.ee, youtube.com]

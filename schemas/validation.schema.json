@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "accepted": {
+      "type": "boolean"
+    },
+    "issues": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "accepted",
+    "issues"
+  ],
+  "type": "object"
+}
